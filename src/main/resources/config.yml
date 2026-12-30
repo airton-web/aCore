@@ -1,0 +1,45 @@
+prefix: "<dark_gray>[<gradient:#00FF87:#60EFFF>aCore</gradient><dark_gray>]<white> "
+
+small-caps:
+  enabled: true
+
+database:
+  type: sqlite
+  host: localhost
+  port: 3306
+  database: acore
+  username: root
+  password: ""
+
+nametags:
+  enabled: true
+  update-interval-ticks: 100
+  # A ordem define a prioridade e a posição no Tab (primeiro = mais alto).
+  # Suporta degradês MiniMessage (<gradient:#cor1:#cor2>texto</gradient>), hex (&#RRGGBB), & e PlaceholderAPI.
+  groups:
+    owner:
+      permission: "acore.nametag.owner"
+      prefix: "<gradient:#FF512F:#F09819>dono</gradient> &8| &f"
+      suffix: ""
+    admin:
+      permission: "acore.nametag.admin"
+      prefix: "<gradient:#FF416C:#FF4B2B>admin</gradient> &8| &f"
+      suffix: ""
+    vip:
+      permission: "acore.nametag.vip"
+      prefix: "<gradient:#F7971E:#FFD200>vip</gradient> &8| &f"
+      suffix: ""
+    default:
+      permission: ""
+      prefix: "&7membro &8| &f"
+      suffix: ""
+
+auto-messages:
+  enabled: true
+  interval-seconds: 120
+  random: false
+  # Use \n para quebrar linha e %prefix% para puxar o prefixo acima.
+  messages:
+    - "%prefix%<gradient:#00FF87:#60EFFF>Bem-vindo ao servidor!</gradient> &7Use /home e /warp para explorar."
+    - "%prefix%<gradient:#F7971E:#FFD200>Dica:</gradient> &7Peça teleporte para amigos com /tpa <jogador>."
+    - "%prefix%<gradient:#FF416C:#FF4B2B>Aviso:</gradient> &7Respeite as regras e divirta-se!"

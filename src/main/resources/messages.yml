@@ -1,0 +1,60 @@
+commands:
+  no-permission: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem permissão para isso.</gradient>"
+  player-only: "%prefix%<gradient:#FF416C:#FF4B2B>Apenas jogadores podem usar este comando.</gradient>"
+
+messages:
+  join: "%prefix%<gradient:#00FF87:#60EFFF>Bem-vindo,</gradient> &f%player%<gradient:#00FF87:#60EFFF>!</gradient>"
+  spawn-teleported: "%prefix%<gradient:#00FF87:#60EFFF>Você foi teleportado para o spawn.</gradient>"
+  spawn-set: "%prefix%<gradient:#00FF87:#60EFFF>Spawn do mundo definido para sua posição.</gradient>"
+
+  home-set: "%prefix%<gradient:#00FF87:#60EFFF>Sua casa</gradient> &f%home% <gradient:#00FF87:#60EFFF>foi definida.</gradient>"
+  home-teleported: "%prefix%<gradient:#00FF87:#60EFFF>Teleportando para a casa</gradient> &f%home%<gradient:#00FF87:#60EFFF>...</gradient>"
+  home-removed: "%prefix%<gradient:#00FF87:#60EFFF>Casa</gradient> &f%home% <gradient:#00FF87:#60EFFF>removida.</gradient>"
+  home-not-found: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem uma casa chamada</gradient> &f%home%<gradient:#FF416C:#FF4B2B>.</gradient>"
+
+  usage-delhome: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/delhome <nome>"
+
+  tpa-request-sent: "%prefix%<gradient:#00FF87:#60EFFF>Pedido de teleportação enviado para</gradient> &f%target%<gradient:#00FF87:#60EFFF>.</gradient>"
+  tpa-request-received: "%prefix%&f%player% <gradient:#00FF87:#60EFFF>quer teleportar para você. Use</gradient> &f/tpaccept <gradient:#00FF87:#60EFFF>ou</gradient> &f/tpdeny<gradient:#00FF87:#60EFFF>.</gradient>"
+  tpa-accepted: "%prefix%<gradient:#00FF87:#60EFFF>Pedido aceito. Teleportando</gradient> &f%player%<gradient:#00FF87:#60EFFF>...</gradient>"
+  tpa-teleporting: "%prefix%&f%target% <gradient:#00FF87:#60EFFF>aceitou seu pedido!</gradient>"
+  tpa-denied: "%prefix%<gradient:#FF416C:#FF4B2B>Pedido de teleportação negado.</gradient>"
+  tpa-denied-by: "%prefix%<gradient:#FF416C:#FF4B2B>Seu pedido foi negado por</gradient> &f%target%<gradient:#FF416C:#FF4B2B>.</gradient>"
+  tpa-no-request: "%prefix%<gradient:#FF416C:#FF4B2B>Você não tem nenhum pedido pendente.</gradient>"
+  tpa-self: "%prefix%<gradient:#FF416C:#FF4B2B>Você não pode enviar TPA para si mesmo.</gradient>"
+  tpa-cooldown: "%prefix%<gradient:#F7971E:#FFD200>Aguarde</gradient> &f%time% <gradient:#F7971E:#FFD200>segundos antes de enviar outro TPA.</gradient>"
+
+  player-not-found: "%prefix%<gradient:#FF416C:#FF4B2B>Jogador não encontrado.</gradient>"
+
+  healed: "%prefix%&f%target% <gradient:#00FF87:#60EFFF>foi curado.</gradient>"
+  healed-by: "%prefix%<gradient:#00FF87:#60EFFF>Você foi curado por</gradient> &f%player%<gradient:#00FF87:#60EFFF>.</gradient>"
+
+  fed: "%prefix%&f%target% <gradient:#00FF87:#60EFFF>foi alimentado.</gradient>"
+  fed-by: "%prefix%<gradient:#00FF87:#60EFFF>Você foi alimentado por</gradient> &f%player%<gradient:#00FF87:#60EFFF>.</gradient>"
+
+  fly-on: "%prefix%<gradient:#00FF87:#60EFFF>Voo ativado para</gradient> &f%target%<gradient:#00FF87:#60EFFF>.</gradient>"
+  fly-off: "%prefix%<gradient:#FF416C:#FF4B2B>Voo desativado para</gradient> &f%target%<gradient:#FF416C:#FF4B2B>.</gradient>"
+  fly-on-by: "%prefix%<gradient:#00FF87:#60EFFF>Seu voo foi ativado por</gradient> &f%player%<gradient:#00FF87:#60EFFF>.</gradient>"
+  fly-off-by: "%prefix%<gradient:#FF416C:#FF4B2B>Seu voo foi desativado por</gradient> &f%player%<gradient:#FF416C:#FF4B2B>.</gradient>"
+
+  gamemode-changed: "%prefix%<gradient:#00FF87:#60EFFF>Modo de jogo de</gradient> &f%target% <gradient:#00FF87:#60EFFF>alterado para</gradient> &f%mode%<gradient:#00FF87:#60EFFF>.</gradient>"
+  gamemode-changed-by: "%prefix%<gradient:#00FF87:#60EFFF>Seu modo de jogo foi alterado para</gradient> &f%mode% <gradient:#00FF87:#60EFFF>por</gradient> &f%player%<gradient:#00FF87:#60EFFF>.</gradient>"
+  gamemode-invalid: "%prefix%<gradient:#FF416C:#FF4B2B>Modo inválido. Use: survival, creative, adventure ou spectator.</gradient>"
+
+  usage-gamemode: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/gamemode <modo> [jogador]"
+
+  nick-changed: "%prefix%<gradient:#F7971E:#FFD200>Seu apelido agora é</gradient> &f%nick%<gradient:#F7971E:#FFD200>.</gradient>"
+  usage-nick: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/nick <apelido>"
+
+  ping: "%prefix%<gradient:#00FF87:#60EFFF>Seu ping é de</gradient> &f%ping% <gradient:#00FF87:#60EFFF>ms.</gradient>"
+
+  warp-set: "%prefix%<gradient:#00FF87:#60EFFF>Warp</gradient> &f%warp% <gradient:#00FF87:#60EFFF>criado com sucesso.</gradient>"
+  warp-removed: "%prefix%<gradient:#00FF87:#60EFFF>Warp</gradient> &f%warp% <gradient:#00FF87:#60EFFF>removido.</gradient>"
+  warp-not-found: "%prefix%<gradient:#FF416C:#FF4B2B>Warp</gradient> &f%warp% <gradient:#FF416C:#FF4B2B>não encontrado.</gradient>"
+  warp-teleported: "%prefix%<gradient:#00FF87:#60EFFF>Teleportando para o warp</gradient> &f%warp%<gradient:#00FF87:#60EFFF>...</gradient>"
+  usage-warp: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/warp <nome>"
+  usage-setwarp: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/setwarp <nome>"
+  usage-delwarp: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/delwarp <nome>"
+  usage-tpa: "%prefix%<gradient:#FF416C:#FF4B2B>Uso:</gradient> &f/tpa <jogador>"
+  acore-reloaded: "%prefix%<gradient:#00FF87:#60EFFF>Configuração recarregada com sucesso.</gradient>"
+  chat-cleared: "%prefix%<gradient:#F7971E:#FFD200>Chat limpo por</gradient> &f%player%<gradient:#F7971E:#FFD200>.</gradient>"

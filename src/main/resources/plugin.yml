@@ -1,0 +1,130 @@
+name: aCore
+version: '1.1.0'
+main: com.acore.ACore
+api-version: '1.20'
+authors: [SeuNome]
+description: Base modular para plugins com sistema Essentials, banco de dados e PlaceholderAPI.
+prefix: aCore
+
+softdepend: [PlaceholderAPI]
+
+commands:
+  acore:
+    description: Comando principal do aCore
+    usage: /<command> reload
+    permission: acore.admin
+  spawn:
+    description: Teleporta para o spawn
+    usage: /<command>
+    permission: essentials.spawn
+  setspawn:
+    description: Define o spawn do servidor
+    usage: /<command>
+    permission: essentials.setspawn
+  home:
+    description: Teleporta para sua casa
+    usage: /<command> [nome]
+    permission: essentials.home
+  sethome:
+    description: Define sua casa
+    usage: /<command> [nome]
+    permission: essentials.sethome
+  delhome:
+    description: Remove uma casa
+    usage: /<command> [nome]
+    permission: essentials.delhome
+  tpa:
+    description: Pede teleportação para um jogador
+    usage: /<command> <jogador>
+    permission: essentials.tpa
+  tpaccept:
+    description: Aceita pedido de teleportação
+    usage: /<command>
+    permission: essentials.tpaccept
+  tpdeny:
+    description: Recusa pedido de teleportação
+    usage: /<command>
+    permission: essentials.tpdeny
+  heal:
+    description: Cura um jogador
+    usage: /<command> [jogador]
+    permission: essentials.heal
+  feed:
+    description: Alimenta um jogador
+    usage: /<command> [jogador]
+    permission: essentials.feed
+  fly:
+    description: Ativa/desativa modo voo
+    usage: /<command> [jogador]
+    permission: essentials.fly
+  gamemode:
+    description: Muda o modo de jogo
+    usage: /<command> <modo> [jogador]
+    permission: essentials.gamemode
+  gm0:
+    description: Ativa o modo Survival
+    usage: /<command> [jogador]
+    permission: essentials.gamemode
+  gm1:
+    description: Ativa o modo Criativo
+    usage: /<command> [jogador]
+    permission: essentials.gamemode
+  gm2:
+    description: Ativa o modo Aventura
+    usage: /<command> [jogador]
+    permission: essentials.gamemode
+  gm3:
+    description: Ativa o modo Espectador
+    usage: /<command> [jogador]
+    permission: essentials.gamemode
+  chat:
+    description: Limpa o chat
+    usage: /<command>
+    permission: essentials.chat
+  nick:
+    description: Muda seu apelido
+    usage: /<command> <apelido>
+    permission: essentials.nick
+  ping:
+    description: Mostra seu ping
+    usage: /<command>
+    permission: essentials.ping
+  warp:
+    description: Teleporta para um warp
+    usage: /<command> <nome>
+    permission: essentials.warp
+  setwarp:
+    description: Cria um warp
+    usage: /<command> <nome>
+    permission: essentials.setwarp
+  delwarp:
+    description: Remove um warp
+    usage: /<command> <nome>
+    permission: essentials.delwarp
+
+permissions:
+  acore.admin:
+    description: Acesso a comandos de admin do aCore
+    default: op
+  essentials.*:
+    description: Todos os comandos do Essentials
+    children:
+      essentials.spawn: true
+      essentials.setspawn: true
+      essentials.home: true
+      essentials.sethome: true
+      essentials.delhome: true
+      essentials.tpa: true
+      essentials.tpaccept: true
+      essentials.tpdeny: true
+      essentials.heal: true
+      essentials.feed: true
+      essentials.fly: true
+      essentials.gamemode: true
+      essentials.chat: true
+      essentials.nick: true
+      essentials.ping: true
+      essentials.warp: true
+      essentials.setwarp: true
+      essentials.delwarp: true
+    default: op
