@@ -45,13 +45,104 @@ public class KitManager {
             long cooldownSec = Math.max(0L, ks.getLong("cooldown-seconds", 3600L));
 
             List<ItemStack> items = new ArrayList<>();
-            for (String spec : ks.getStringList("items")) {
-                ItemStack parsed = parseItem(spec);
-                if (parsed != null) items.add(parsed);
+            if (ks.contains("serialized-items")) {
+                for (String encoded : ks.getStringList("serialized-items")) {
+                    try {
+                        byte[] bytes = Base64.getDecoder().decode(encoded);
+                        ItemStack item = ItemStack.deserializeBytes(bytes);
+                        if (item != null && !item.getType().isAir()) {
+                            items.add(item);
+                        }
+                    } catch (Exception e) {
+                        plugin.getLogger().warning("Falha ao carregar item salvo no kit " + rawKey + ": " + e.getMessage());
+                    }
+                }
+            } else {
+                for (String spec : ks.getStringList("items")) {
+                    ItemStack parsed = parseItem(spec);
+                    if (parsed != null) items.add(parsed);
+                }
             }
 
             kits.put(key, new KitData(key, name, icon, permission, cooldownSec, List.copyOf(items)));
         }
+    }
+
+    public boolean createKit(String rawKey, Material icon, long cooldownSeconds) {
+        String key = rawKey.toLowerCase(Locale.ROOT);
+        if (kits.containsKey(key)) return false;
+
+        Material safeIcon = (icon != null && icon.isItem() && !icon.isAir()) ? icon : Material.CHEST;
+        String displayName = "<gradient:#00FF87:#60EFFF>Kit " + rawKey + "</gradient>";
+        String permission = "acore.kit." + key;
+        long cooldown = Math.max(0L, cooldownSeconds);
+
+        String path = "kits." + key;
+        plugin.getConfig().set(path + ".name", displayName);
+        plugin.getConfig().set(path + ".icon", safeIcon.name());
+        plugin.getConfig().set(path + ".permission", permission);
+        plugin.getConfig().set(path + ".cooldown-seconds", cooldown);
+        plugin.getConfig().set(path + ".serialized-items", new ArrayList<String>());
+        plugin.saveConfig();
+
+        kits.put(key, new KitData(key, displayName, safeIcon, permission, cooldown, List.of()));
+        return true;
+    }
+
+    public boolean saveKit(String rawKey, List<ItemStack> newItems, Material newIcon) {
+        String key = rawKey.toLowerCase(Locale.ROOT);
+        KitData existing = kits.get(key);
+        if (existing == null) return false;
+
+        List<ItemStack> cleanItems = new ArrayList<>();
+        List<String> encodedItems = new ArrayList<>();
+        for (ItemStack item : newItems) {
+            if (item == null || item.getType().isAir()) continue;
+            ItemStack clone = item.clone();
+            cleanItems.add(clone);
+            encodedItems.add(Base64.getEncoder().encodeToString(clone.serializeAsBytes()));
+        }
+
+        Material finalIcon = (newIcon != null && newIcon.isItem() && !newIcon.isAir()) ? newIcon : existing.icon();
+
+        String path = findConfigKeyPath(key);
+        plugin.getConfig().set(path + ".icon", finalIcon.name());
+        plugin.getConfig().set(path + ".items", null);
+        plugin.getConfig().set(path + ".serialized-items", encodedItems);
+        plugin.saveConfig();
+
+        kits.put(key, new KitData(
+                existing.key(),
+                existing.name(),
+                finalIcon,
+                existing.permission(),
+                existing.cooldownSeconds(),
+                List.copyOf(cleanItems)
+        ));
+        return true;
+    }
+
+    public boolean deleteKit(String rawKey) {
+        String key = rawKey.toLowerCase(Locale.ROOT);
+        if (!kits.containsKey(key)) return false;
+
+        String path = findConfigKeyPath(key);
+        plugin.getConfig().set(path, null);
+        plugin.saveConfig();
+        kits.remove(key);
+        return true;
+    }
+
+    private String findConfigKeyPath(String lowerKey) {
+        ConfigurationSection section = plugin.getConfig().getConfigurationSection("kits");
+        if (section != null) {
+            for (String raw : section.getKeys(false)) {
+                if (raw.equalsIgnoreCase(lowerKey)) {
+                    return "kits." + raw;
+                }
+            }
+        }
+        return "kits." + lowerKey;
     }
 
     public void loadPlayer(UUID uuid) {

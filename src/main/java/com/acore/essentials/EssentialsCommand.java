@@ -763,13 +763,87 @@ public class EssentialsCommand {
                 plugin.getKitMenu().open(player);
                 return true;
             }
+
+            String sub = args[0].toLowerCase(Locale.ROOT);
+            if (sub.equals("editar") || sub.equals("edit")) {
+                if (!player.hasPermission("acore.admin")) {
+                    cfg.msg(player, "commands.no-permission");
+                    return true;
+                }
+                if (args.length < 2) {
+                    cfg.msg(player, "messages.kit-usage-admin");
+                    return true;
+                }
+                plugin.getKitMenu().openEditor(player, args[1]);
+                return true;
+            }
+
+            if (sub.equals("criar") || sub.equals("create")) {
+                if (!player.hasPermission("acore.admin")) {
+                    cfg.msg(player, "commands.no-permission");
+                    return true;
+                }
+                if (args.length < 2) {
+                    cfg.msg(player, "messages.kit-usage-admin");
+                    return true;
+                }
+                long cooldown = 3600L;
+                if (args.length >= 3) {
+                    try {
+                        cooldown = Math.max(0L, Long.parseLong(args[2]));
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+                ItemStack hand = player.getInventory().getItemInMainHand();
+                var icon = (hand != null && !hand.getType().isAir()) ? hand.getType() : org.bukkit.Material.CHEST;
+                if (!plugin.getKitManager().createKit(args[1], icon, cooldown)) {
+                    cfg.msg(player, "messages.kit-already-exists", "kit", args[1]);
+                    return true;
+                }
+                cfg.msg(player, "messages.kit-created", "kit", args[1]);
+                plugin.getKitMenu().openEditor(player, args[1]);
+                return true;
+            }
+
+            if (sub.equals("deletar") || sub.equals("delete") || sub.equals("remover")) {
+                if (!player.hasPermission("acore.admin")) {
+                    cfg.msg(player, "commands.no-permission");
+                    return true;
+                }
+                if (args.length < 2) {
+                    cfg.msg(player, "messages.kit-usage-admin");
+                    return true;
+                }
+                if (!plugin.getKitManager().deleteKit(args[1])) {
+                    cfg.msg(player, "messages.kit-not-found", "kit", args[1]);
+                    return true;
+                }
+                cfg.msg(player, "messages.kit-deleted", "kit", args[1]);
+                return true;
+            }
+
             plugin.getKitManager().claim(player, args[0]);
             return true;
         }
 
         @Override
         public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
-            return args.length == 1 ? filterPrefix(plugin.getKitManager().getKitKeys(), args[0]) : List.of();
+            if (args.length == 1) {
+                List<String> options = new ArrayList<>(plugin.getKitManager().getKitKeys());
+                if (sender.hasPermission("acore.admin")) {
+                    options.add("editar");
+                    options.add("criar");
+                    options.add("deletar");
+                }
+                return filterPrefix(options, args[0]);
+            }
+            if (args.length == 2 && sender.hasPermission("acore.admin")) {
+                String sub = args[0].toLowerCase(Locale.ROOT);
+                if (sub.equals("editar") || sub.equals("edit") || sub.equals("deletar") || sub.equals("delete") || sub.equals("remover")) {
+                    return filterPrefix(plugin.getKitManager().getKitKeys(), args[1]);
+                }
+            }
+            return List.of();
         }
     }
 
