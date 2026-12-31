@@ -22,6 +22,7 @@ public class NametagManager {
     private final List<NametagGroup> groups = new ArrayList<>();
     private boolean enabled;
     private boolean usePapi;
+    private boolean tabPluginPresent;
     private BukkitTask updateTask;
 
     public NametagManager(ACore plugin) {
@@ -37,6 +38,7 @@ public class NametagManager {
         var config = plugin.getConfig();
         this.enabled = config.getBoolean("nametags.enabled", true);
         this.usePapi = Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null;
+        this.tabPluginPresent = Bukkit.getPluginManager().getPlugin("TAB") != null;
 
         if (!enabled) return;
 
@@ -52,8 +54,13 @@ public class NametagManager {
                 String teamName = String.format("%s%02d_%s", TEAM_PREFIX, order, key);
                 if (teamName.length() > 16) teamName = teamName.substring(0, 16);
                 boolean perPlayer = prefix.contains("%") || suffix.contains("%");
-                groups.add(new NametagGroup(order++, teamName, permission, prefix, suffix, perPlayer));
+                groups.add(new NametagGroup(key, order++, teamName, permission, prefix, suffix, perPlayer));
             }
+        }
+
+        if (tabPluginPresent) {
+            plugin.getLogger().info("Plugin TAB detectado: usando %acore_tag% via PlaceholderAPI (scoreboard interno desativado para evitar conflito).");
+            return;
         }
 
         for (Player player : Bukkit.getOnlinePlayers()) {
@@ -71,7 +78,7 @@ public class NametagManager {
     }
 
     public void apply(Player player) {
-        if (!enabled) return;
+        if (!enabled || tabPluginPresent) return;
 
         NametagGroup group = findGroup(player);
         if (group == null) return;
@@ -80,16 +87,18 @@ public class NametagManager {
         String teamName = group.perPlayer()
                 ? String.format("%s%02d_%s", TEAM_PREFIX, group.order(), player.getUniqueId().toString().replace("-", "").substring(0, 10))
                 : group.teamName();
+        boolean smallCaps = plugin.getConfigManager().isSmallCaps();
+        Component prefixComp = formatTag(player, group.prefix(), smallCaps);
+        Component suffixComp = formatTag(player, group.suffix(), smallCaps);
+
         Team target = scoreboard.getTeam(teamName);
         if (target == null) {
             target = scoreboard.registerNewTeam(teamName);
-            boolean smallCaps = plugin.getConfigManager().isSmallCaps();
-            target.prefix(formatTag(player, group.prefix(), smallCaps));
-            target.suffix(formatTag(player, group.suffix(), smallCaps));
+            target.prefix(prefixComp);
+            target.suffix(suffixComp);
         } else if (group.perPlayer()) {
-            boolean smallCaps = plugin.getConfigManager().isSmallCaps();
-            target.prefix(formatTag(player, group.prefix(), smallCaps));
-            target.suffix(formatTag(player, group.suffix(), smallCaps));
+            target.prefix(prefixComp);
+            target.suffix(suffixComp);
         }
 
         String entry = player.getName();
@@ -101,6 +110,9 @@ public class NametagManager {
         if (!target.hasEntry(entry)) {
             target.addEntry(entry);
         }
+
+        // Garante exibição fiel da tag com degradê RGB no Tablist
+        player.playerListName(prefixComp.append(Component.text(player.getName())).append(suffixComp));
     }
 
     public void remove(Player player) {
@@ -115,6 +127,28 @@ public class NametagManager {
     public void clear() {
         stopTask();
         clearTeams();
+    }
+
+    public String getRawPrefixFor(Player player) {
+        NametagGroup group = findGroup(player);
+        if (group == null || group.prefix().isEmpty()) return "";
+        return usePapi ? PlaceholderAPI.setPlaceholders(player, group.prefix()) : group.prefix();
+    }
+
+    public String getRawSuffixFor(Player player) {
+        NametagGroup group = findGroup(player);
+        if (group == null || group.suffix().isEmpty()) return "";
+        return usePapi ? PlaceholderAPI.setPlaceholders(player, group.suffix()) : group.suffix();
+    }
+
+    public String getGroupKeyFor(Player player) {
+        NametagGroup group = findGroup(player);
+        return group != null ? group.key() : "membro";
+    }
+
+    public int getGroupWeightFor(Player player) {
+        NametagGroup group = findGroup(player);
+        return group != null ? group.order() : 99;
     }
 
     private NametagGroup findGroup(Player player) {
@@ -152,5 +186,5 @@ public class NametagManager {
         }
     }
 
-    private record NametagGroup(int order, String teamName, String permission, String prefix, String suffix, boolean perPlayer) {}
+    private record NametagGroup(String key, int order, String teamName, String permission, String prefix, String suffix, boolean perPlayer) {}
 }

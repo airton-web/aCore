@@ -122,6 +122,14 @@ public class DatabaseManager {
                     PRIMARY KEY (from_uuid, to_uuid)
                 )
                 """);
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS kit_cooldowns (
+                    uuid VARCHAR(36),
+                    kit VARCHAR(64),
+                    last_claim BIGINT,
+                    PRIMARY KEY (uuid, kit)
+                )
+                """);
         }
     }
 
@@ -401,6 +409,40 @@ public class DatabaseManager {
             plugin.getLogger().severe("Erro ao buscar timestamps de TPA: " + e.getMessage());
         }
         return map;
+    }
+
+    public synchronized Map<String, Long> getKitCooldowns(UUID uuid) {
+        Map<String, Long> map = new HashMap<>();
+        String sql = "SELECT kit, last_claim FROM kit_cooldowns WHERE uuid = ?";
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, uuid.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    map.put(rs.getString("kit").toLowerCase(Locale.ROOT), rs.getLong("last_claim"));
+                }
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().severe("Erro ao buscar cooldowns de kit: " + e.getMessage());
+        }
+        return map;
+    }
+
+    public synchronized void saveKitCooldown(UUID uuid, String kit, long timestamp) {
+        String sql = isMySql
+            ? "INSERT INTO kit_cooldowns (uuid, kit, last_claim) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE last_claim = VALUES(last_claim)"
+            : "INSERT INTO kit_cooldowns (uuid, kit, last_claim) VALUES (?, ?, ?) ON CONFLICT(uuid, kit) DO UPDATE SET last_claim = excluded.last_claim";
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, uuid.toString());
+            ps.setString(2, kit.toLowerCase(Locale.ROOT));
+            ps.setLong(3, timestamp);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            plugin.getLogger().severe("Erro ao salvar cooldown de kit: " + e.getMessage());
+        }
+    }
+
+    public void saveKitCooldownAsync(UUID uuid, String kit, long timestamp) {
+        runAsync(() -> saveKitCooldown(uuid, kit, timestamp));
     }
 
     public void close() {

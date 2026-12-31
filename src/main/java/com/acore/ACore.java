@@ -2,6 +2,7 @@ package com.acore;
 
 import com.acore.command.CommandManager;
 import com.acore.essentials.EssentialsCommand;
+import com.acore.listener.CoreListener;
 import com.acore.listener.PlayerListener;
 import com.acore.manager.*;
 import com.acore.placeholders.ACorePlaceholders;
@@ -22,6 +23,9 @@ public class ACore extends JavaPlugin {
     private CommandManager commandManager;
     private NametagManager nametagManager;
     private AutoMessageManager autoMessageManager;
+    private VanishManager vanishManager;
+    private KitManager kitManager;
+    private KitMenu kitMenu;
 
     @Override
     public void onLoad() {
@@ -48,8 +52,13 @@ public class ACore extends JavaPlugin {
         commandManager = new CommandManager(this);
         nametagManager = new NametagManager(this);
         autoMessageManager = new AutoMessageManager(this);
+        vanishManager = new VanishManager(this);
+        kitManager = new KitManager(this, databaseManager);
+        kitMenu = new KitMenu(this, kitManager);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
+        getServer().getPluginManager().registerEvents(new CoreListener(this), this);
+        getServer().getPluginManager().registerEvents(kitMenu, this);
         new EssentialsCommand(this);
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
@@ -81,4 +90,7 @@ public class ACore extends JavaPlugin {
     public CommandManager getCommandManager() { return commandManager; }
     public NametagManager getNametagManager() { return nametagManager; }
     public AutoMessageManager getAutoMessageManager() { return autoMessageManager; }
+    public VanishManager getVanishManager() { return vanishManager; }
+    public KitManager getKitManager() { return kitManager; }
+    public KitMenu getKitMenu() { return kitMenu; }
 }

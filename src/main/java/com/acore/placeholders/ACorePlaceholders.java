@@ -41,6 +41,14 @@ public class ACorePlaceholders extends PlaceholderExpansion {
         return switch (params.toLowerCase()) {
             case "prefix" -> plugin.getConfigManager().getPrefix();
             case "warps_count" -> String.valueOf(plugin.getWarpManager().getWarpNames().size());
+            case "tag" -> player != null
+                ? plugin.getConfigManager().translate(plugin.getNametagManager().getRawPrefixFor(player))
+                : "";
+            case "tag_suffix" -> player != null
+                ? plugin.getConfigManager().translate(plugin.getNametagManager().getRawSuffixFor(player))
+                : "";
+            case "tag_name" -> player != null ? plugin.getNametagManager().getGroupKeyFor(player) : "";
+            case "tag_weight" -> player != null ? String.format("%02d", plugin.getNametagManager().getGroupWeightFor(player)) : "99";
             case "nick" -> player != null ? player.getDisplayName() : "";
             case "ping" -> player != null ? String.valueOf(player.getPing()) : "0";
             case "homes_count" -> player != null

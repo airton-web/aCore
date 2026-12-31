@@ -3,16 +3,20 @@ package com.acore.essentials;
 import com.acore.ACore;
 import com.acore.command.BaseCommand;
 import com.acore.command.CommandManager;
+import com.acore.listener.CoreListener;
 import com.acore.manager.ConfigManager;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
 
 import java.util.*;
 
@@ -51,6 +55,17 @@ public class EssentialsCommand {
         cm.register("warp", new WarpCmd());
         cm.register("setwarp", new SetWarpCmd());
         cm.register("delwarp", new DelWarpCmd());
+        cm.register("vanish", new VanishCmd());
+        cm.register("tp", new TpCmd());
+        cm.register("tphere", new TpHereCmd());
+        cm.register("invsee", new InvseeCmd());
+        cm.register("enderchest", new EnderChestCmd());
+        cm.register("aviso", new BroadcastCmd());
+        cm.register("trash", new TrashCmd());
+        cm.register("craft", new CraftCmd());
+        cm.register("repair", new RepairCmd());
+        cm.register("kit", new KitCmd());
+        cm.register("g", new GlobalChatCmd());
     }
 
     private Player resolveTarget(CommandSender sender, String[] args, int index) {
@@ -113,6 +128,7 @@ public class EssentialsCommand {
                 plugin.getWarpManager().loadAll();
                 plugin.getNametagManager().reload();
                 plugin.getAutoMessageManager().reload();
+                plugin.getKitManager().reload();
                 cfg.msg(sender, "messages.acore-reloaded");
                 return true;
             }
@@ -518,6 +534,261 @@ public class EssentialsCommand {
         @Override
         public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
             return args.length == 1 ? filterPrefix(plugin.getWarpManager().getWarpNames(), args[0]) : List.of();
+        }
+    }
+
+    private class VanishCmd extends BaseCommand {
+        VanishCmd() { super(core, "vanish", "essentials.vanish"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            boolean nowVanished = plugin.getVanishManager().toggle(player);
+            cfg.msg(player, nowVanished ? "messages.vanish-on" : "messages.vanish-off");
+            return true;
+        }
+    }
+
+    private class TpCmd extends BaseCommand implements TabCompleter {
+        TpCmd() { super(core, "tp", "essentials.tp"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length < 1 || args.length > 2) {
+                cfg.msg(player, "messages.usage-tp");
+                return true;
+            }
+            if (args.length == 1) {
+                Player target = Bukkit.getPlayerExact(args[0]);
+                if (target == null) {
+                    cfg.msg(player, "messages.player-not-found");
+                    return true;
+                }
+                player.teleport(target.getLocation());
+                cfg.msg(player, "messages.tp-self", "target", target.getName());
+                return true;
+            }
+            Player from = Bukkit.getPlayerExact(args[0]);
+            Player to = Bukkit.getPlayerExact(args[1]);
+            if (from == null || to == null) {
+                cfg.msg(player, "messages.player-not-found");
+                return true;
+            }
+            from.teleport(to.getLocation());
+            cfg.msg(player, "messages.tp-other", "player", from.getName(), "target", to.getName());
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            return (args.length == 1 || args.length == 2) ? onlineNames(args[args.length - 1]) : List.of();
+        }
+    }
+
+    private class TpHereCmd extends BaseCommand implements TabCompleter {
+        TpHereCmd() { super(core, "tphere", "essentials.tphere"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length != 1) {
+                cfg.msg(player, "messages.usage-tphere");
+                return true;
+            }
+            Player target = Bukkit.getPlayerExact(args[0]);
+            if (target == null) {
+                cfg.msg(player, "messages.player-not-found");
+                return true;
+            }
+            target.teleport(player.getLocation());
+            cfg.msg(player, "messages.tphere-done", "target", target.getName());
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            return args.length == 1 ? onlineNames(args[0]) : List.of();
+        }
+    }
+
+    private class InvseeCmd extends BaseCommand implements TabCompleter {
+        InvseeCmd() { super(core, "invsee", "essentials.invsee"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length != 1) {
+                cfg.msg(player, "messages.usage-invsee");
+                return true;
+            }
+            Player target = Bukkit.getPlayerExact(args[0]);
+            if (target == null) {
+                cfg.msg(player, "messages.player-not-found");
+                return true;
+            }
+            player.openInventory(target.getInventory());
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            return args.length == 1 ? onlineNames(args[0]) : List.of();
+        }
+    }
+
+    private class EnderChestCmd extends BaseCommand implements TabCompleter {
+        EnderChestCmd() { super(core, "enderchest", "essentials.enderchest"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            Player target = player;
+            if (args.length == 1) {
+                if (!player.hasPermission("essentials.enderchest.others")) {
+                    cfg.msg(player, "commands.no-permission");
+                    return true;
+                }
+                target = Bukkit.getPlayerExact(args[0]);
+                if (target == null) {
+                    cfg.msg(player, "messages.player-not-found");
+                    return true;
+                }
+            }
+            player.openInventory(target.getEnderChest());
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            if (args.length == 1 && sender.hasPermission("essentials.enderchest.others")) {
+                return onlineNames(args[0]);
+            }
+            return List.of();
+        }
+    }
+
+    private class BroadcastCmd extends BaseCommand {
+        BroadcastCmd() { super(core, "aviso", "essentials.broadcast"); }
+
+        @Override protected boolean requiresPlayer() { return false; }
+
+        @Override
+        protected boolean execute(CommandSender sender, String[] args) {
+            if (args.length == 0) {
+                cfg.msg(sender, "messages.usage-broadcast");
+                return true;
+            }
+            String text = String.join(" ", args);
+            Bukkit.broadcast(cfg.getComponent("messages.broadcast-format", "message", text));
+            for (Player online : Bukkit.getOnlinePlayers()) {
+                online.playSound(online.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.7f, 1.2f);
+            }
+            return true;
+        }
+    }
+
+    private class TrashCmd extends BaseCommand {
+        TrashCmd() { super(core, "trash", "essentials.trash"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            player.openInventory(Bukkit.createInventory(null, 27, cfg.getComponent("messages.trash-title")));
+            return true;
+        }
+    }
+
+    private class CraftCmd extends BaseCommand {
+        CraftCmd() { super(core, "craft", "essentials.craft"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            player.openWorkbench(null, true);
+            return true;
+        }
+    }
+
+    private class RepairCmd extends BaseCommand implements TabCompleter {
+        RepairCmd() { super(core, "repair", "essentials.repair"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length == 1 && args[0].equalsIgnoreCase("all")) {
+                if (!player.hasPermission("essentials.repair.all")) {
+                    cfg.msg(player, "commands.no-permission");
+                    return true;
+                }
+                int repaired = 0;
+                for (ItemStack item : player.getInventory().getContents()) {
+                    if (repairItem(item)) repaired++;
+                }
+                if (repaired == 0) {
+                    cfg.msg(player, "messages.repair-none");
+                } else {
+                    cfg.msg(player, "messages.repair-all", "count", String.valueOf(repaired));
+                }
+                return true;
+            }
+
+            ItemStack hand = player.getInventory().getItemInMainHand();
+            if (!repairItem(hand)) {
+                cfg.msg(player, "messages.repair-invalid");
+                return true;
+            }
+            cfg.msg(player, "messages.repair-hand");
+            return true;
+        }
+
+        private boolean repairItem(ItemStack item) {
+            if (item == null || item.getType().isAir() || !item.hasItemMeta()) return false;
+            if (item.getItemMeta() instanceof Damageable damageable && damageable.hasDamage()) {
+                damageable.setDamage(0);
+                item.setItemMeta(damageable);
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            if (args.length == 1 && sender.hasPermission("essentials.repair.all")
+                    && "all".startsWith(args[0].toLowerCase(Locale.ROOT))) {
+                return List.of("all");
+            }
+            return List.of();
+        }
+    }
+
+    private class KitCmd extends BaseCommand implements TabCompleter {
+        KitCmd() { super(core, "kit", "essentials.kit"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length == 0) {
+                plugin.getKitMenu().open(player);
+                return true;
+            }
+            plugin.getKitManager().claim(player, args[0]);
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
+            return args.length == 1 ? filterPrefix(plugin.getKitManager().getKitKeys(), args[0]) : List.of();
+        }
+    }
+
+    private class GlobalChatCmd extends BaseCommand {
+        GlobalChatCmd() { super(core, "g", "essentials.chat.global"); }
+
+        @Override
+        protected boolean execute(Player player, String[] args) {
+            if (args.length == 0) {
+                cfg.msg(player, "messages.usage-global");
+                return true;
+            }
+            String text = String.join(" ", args);
+            String format = plugin.getConfig().getString(
+                    "chat.global-format",
+                    "&8[&7G&8] %tag%%player% &8» &f%message%"
+            );
+            Bukkit.broadcast(CoreListener.buildChatMessage(plugin, player, format, text));
+            return true;
         }
     }
 }

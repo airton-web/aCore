@@ -6,7 +6,7 @@ authors: [SeuNome]
 description: Base modular para plugins com sistema Essentials, banco de dados e PlaceholderAPI.
 prefix: aCore
 
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, TAB]
 
 commands:
   acore:
@@ -101,6 +101,59 @@ commands:
     description: Remove um warp
     usage: /<command> <nome>
     permission: essentials.delwarp
+  vanish:
+    description: Ativa/desativa modo invisível
+    aliases: [v]
+    usage: /<command>
+    permission: essentials.vanish
+  tp:
+    description: Teleporta até um jogador
+    usage: /<command> <jogador> [destino]
+    permission: essentials.tp
+  tphere:
+    description: Puxa um jogador até você
+    aliases: [s]
+    usage: /<command> <jogador>
+    permission: essentials.tphere
+  invsee:
+    description: Abre o inventário de outro jogador
+    usage: /<command> <jogador>
+    permission: essentials.invsee
+  enderchest:
+    description: Abre o Ender Chest
+    aliases: [ec]
+    usage: /<command> [jogador]
+    permission: essentials.enderchest
+  aviso:
+    description: Envia um anúncio global no servidor
+    aliases: [broadcast, bc]
+    usage: /<command> <mensagem>
+    permission: essentials.broadcast
+  trash:
+    description: Abre uma lixeira portátil
+    aliases: [lixeira]
+    usage: /<command>
+    permission: essentials.trash
+  craft:
+    description: Abre uma bancada de trabalho portátil
+    aliases: [wb]
+    usage: /<command>
+    permission: essentials.craft
+  repair:
+    description: Repara o item na mão ou todos os itens
+    aliases: [fix]
+    usage: /<command> [all]
+    permission: essentials.repair
+  kit:
+    description: Abre o menu de kits ou resgata um kit
+    aliases: [kits]
+    usage: /<command> [nome]
+    permission: essentials.kit
+  g:
+    description: Envia uma mensagem no chat global
+    aliases: [global]
+    usage: /<command> <mensagem>
+    permission: essentials.chat.global
 
 permissions:
   acore.admin:
@@ -127,4 +180,71 @@ permissions:
       essentials.warp: true
       essentials.setwarp: true
       essentials.delwarp: true
+      essentials.vanish: true
+      essentials.vanish.see: true
+      essentials.tp: true
+      essentials.tphere: true
+      essentials.invsee: true
+      essentials.enderchest: true
+      essentials.enderchest.others: true
+      essentials.broadcast: true
+      essentials.trash: true
+      essentials.craft: true
+      essentials.repair: true
+      essentials.repair.all: true
+      essentials.kit: true
     default: op
+  essentials.kit:
+    description: Permite abrir o menu de kits e resgatar kits
+    default: true
+  essentials.trash:
+    description: Permite abrir a lixeira
+    default: true
+  essentials.chat.global:
+    description: Permite falar no chat global (/g)
+    default: true
+  acore.chat.color:
+    description: Permite usar cores e degradês no chat
+    default: op
+  acore.kit.bypass:
+    description: Ignora o cooldown dos kits
+    default: op
+  acore.tag.master:
+    description: Tag Master
+    default: false
+  acore.tag.gerente:
+    description: Tag Gerente
+    default: false
+  acore.tag.administrador:
+    description: Tag Administrador
+    default: false
+  acore.tag.moderador:
+    description: Tag Moderador
+    default: false
+  acore.tag.suporte:
+    description: Tag Suporte
+    default: false
+  acore.tag.aprendiz:
+    description: Tag Aprendiz
+    default: false
+  acore.tag.influencer:
+    description: Tag Influencer
+    default: false
+  acore.tag.investidor:
+    description: Tag Investidor
+    default: false
+  acore.tag.magma:
+    description: Tag Magma
+    default: false
+  acore.tag.mvpplus:
+    description: Tag MVP+
+    default: false
+  acore.tag.mvp:
+    description: Tag MVP
+    default: false
+  acore.tag.vipplus:
+    description: Tag VIP+
+    default: false
+  acore.tag.vip:
+    description: Tag VIP
+    default: false

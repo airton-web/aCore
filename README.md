@@ -6,7 +6,13 @@ Plugin base modular para servidores **Paper/Spigot**, com sistema Essentials com
 
 ## Funcionalidades
 
-- **Essentials integrado:** Spawn, Homes, Warps, TPA (com cooldown e expiração automática), Heal, Feed, Fly, Gamemode (`/gamemode`, `/gm0`, `/gm1`, `/gm2`, `/gm3`), Nick persistente, Ping e limpeza de chat.
+- **Essentials & Staff/Utilidades:** Spawn, Homes, Warps, TPA (cooldown + expiração), Heal, Feed, Fly, Gamemode (`/gamemode`, `/gm0`–`/gm3`), Nick persistente, Ping, Clear Chat, `/vanish`, `/tp`, `/tphere`, `/invsee`, `/enderchest`, `/aviso`, `/trash`, `/craft` e `/repair [all]`.
+- **Chat Local e Global (`/g`):** chat local com raio configurável (`chat.local-radius`) e chat global `/g <mensagem>`, integrados às tags do servidor e cores por permissão (`acore.chat.color`).
+- **Tags (Staff, Influencer, VIPs e Membro) + Suporte ao plugin TAB:**
+  - 14 tags configuradas em ordem de prioridade: `Master`, `Gerente`, `Administrador`, `Moderador`, `Suporte`, `Aprendiz`, `Influencer`, `Investidor`, `Magma`, `MVP+`, `MVP`, `VIP+`, `VIP` e `Membro`.
+  - Detecta automaticamente o plugin **TAB** para evitar conflito de scoreboard e expõe `%acore_tag%`, `%acore_tag_suffix%`, `%acore_tag_name%` e `%acore_tag_weight%` via PlaceholderAPI.
+- **Sistema de Kits (`/kit`):** menu GUI interativo e comando `/kit <nome>` com cooldown salvo no banco (`kit_cooldowns`), configuráveis em `kits:` no `config.yml`.
+- **Boas-vindas, MOTD e Proteções de Spawn:** título + som ao entrar, mensagens customizadas de entrada/saída, MOTD em 2 linhas e proteção de spawn (PvP, dano, fome e chuva) por mundo.
 - **Visual moderno (Small Caps + Degradês):**
   - Suporte simultâneo a tags MiniMessage (`<gradient:#00FF87:#60EFFF>texto</gradient>`), hex legado (`&#RRGGBB`) e códigos `&`.
   - Conversão automática para **Small Caps** configurável em `config.yml`, preservando tags de cor, placeholders `%...%` e `/comandos`.
@@ -54,6 +60,17 @@ Plugin base modular para servidores **Paper/Spigot**, com sistema Essentials com
 | `/warp` | `/warp <nome>` | `essentials.warp` | Teleporta para um warp. |
 | `/setwarp` | `/setwarp <nome>` | `essentials.setwarp` | Cria ou atualiza um warp. |
 | `/delwarp` | `/delwarp <nome>` | `essentials.delwarp` | Remove um warp. |
+| `/g` | `/g <mensagem>` | `essentials.chat.global` | Envia mensagem no chat global (alias `/global`). |
+| `/kit` | `/kit [nome]` | `essentials.kit` | Abre o menu GUI de kits ou resgata um kit diretamente. |
+| `/vanish` | `/vanish` | `essentials.vanish` | Fica invisível para jogadores sem `essentials.vanish.see` (alias `/v`). |
+| `/tp` | `/tp <jogador> [destino]` | `essentials.tp` | Teleporta até um jogador ou um jogador até outro. |
+| `/tphere` | `/tphere <jogador>` | `essentials.tphere` | Puxa um jogador até você (alias `/s`). |
+| `/invsee` | `/invsee <jogador>` | `essentials.invsee` | Abre o inventário de outro jogador. |
+| `/enderchest` | `/enderchest [jogador]` | `essentials.enderchest` | Abre seu Ender Chest (ou de outro com `essentials.enderchest.others`). |
+| `/aviso` | `/aviso <mensagem>` | `essentials.broadcast` | Envia anúncio global com som (aliases `/broadcast`, `/bc`). |
+| `/trash` | `/trash` | `essentials.trash` | Abre uma lixeira portátil (alias `/lixeira`). |
+| `/craft` | `/craft` | `essentials.craft` | Abre uma bancada de trabalho portátil (alias `/wb`). |
+| `/repair` | `/repair [all]` | `essentials.repair` | Conserta o item na mão ou todo o inventário (`essentials.repair.all`). |
 
 > A permissão `essentials.*` (padrão `op`) concede acesso a todos os comandos de Essentials.
 
@@ -64,6 +81,10 @@ Plugin base modular para servidores **Paper/Spigot**, com sistema Essentials com
 | Placeholder | Retorno |
 | :--- | :--- |
 | `%acore_prefix%` | Prefixo formatado do plugin. |
+| `%acore_tag%` | Tag formatada do jogador (pronta para `tabprefix`/`tagprefix` no plugin TAB). |
+| `%acore_tag_suffix%` | Sufixo da tag do jogador. |
+| `%acore_tag_name%` | ID do grupo da tag (`master`, `magma`, `vip`, `membro`, etc.). |
+| `%acore_tag_weight%` | Peso numérico de ordenação da tag (`00`–`13`). |
 | `%acore_nick%` | Display name / apelido atual do jogador. |
 | `%acore_homes_count%` | Quantidade de casas do jogador. |
 | `%acore_homes%` | Lista com os nomes das casas separadas por vírgula. |

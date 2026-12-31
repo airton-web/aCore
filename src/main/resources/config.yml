@@ -1,4 +1,4 @@
-prefix: "<dark_gray>[<gradient:#00FF87:#60EFFF>aCore</gradient><dark_gray>]<white> "
+prefix: ""
 
 small-caps:
   enabled: true
@@ -14,24 +14,71 @@ database:
 nametags:
   enabled: true
   update-interval-ticks: 100
-  # A ordem define a prioridade e a posição no Tab (primeiro = mais alto).
+  # A ordem define a prioridade (chat, nametag e posição no Tablist: primeiro = mais alto).
   # Suporta degradês MiniMessage (<gradient:#cor1:#cor2>texto</gradient>), hex (&#RRGGBB), & e PlaceholderAPI.
   groups:
-    owner:
-      permission: "acore.nametag.owner"
-      prefix: "<gradient:#FF512F:#F09819>dono</gradient> &8| &f"
+    # === Administradores / Staff ===
+    master:
+      permission: "acore.tag.master"
+      prefix: "<gradient:#FF512F:#F09819>Master</gradient> &8| &f"
       suffix: ""
-    admin:
-      permission: "acore.nametag.admin"
-      prefix: "<gradient:#FF416C:#FF4B2B>admin</gradient> &8| &f"
+    gerente:
+      permission: "acore.tag.gerente"
+      prefix: "<gradient:#FF416C:#FF4B2B>Gerente</gradient> &8| &f"
+      suffix: ""
+    administrador:
+      permission: "acore.tag.administrador"
+      prefix: "<gradient:#CB2D3E:#EF473A>Administrador</gradient> &8| &f"
+      suffix: ""
+    moderador:
+      permission: "acore.tag.moderador"
+      prefix: "<gradient:#00B09B:#96C93D>Moderador</gradient> &8| &f"
+      suffix: ""
+    suporte:
+      permission: "acore.tag.suporte"
+      prefix: "<gradient:#38EF7D:#11998E>Suporte</gradient> &8| &f"
+      suffix: ""
+    aprendiz:
+      permission: "acore.tag.aprendiz"
+      prefix: "<gradient:#56CCF2:#2F80ED>Aprendiz</gradient> &8| &f"
+      suffix: ""
+
+    # === Influencer ===
+    influencer:
+      permission: "acore.tag.influencer"
+      prefix: "<gradient:#FF0080:#FF8C00>Influencer</gradient> &8| &f"
+      suffix: ""
+
+    # === VIPs ===
+    investidor:
+      permission: "acore.tag.investidor"
+      prefix: "<gradient:#8E2DE2:#4A00E0>Investidor</gradient> &8| &f"
+      suffix: ""
+    magma:
+      permission: "acore.tag.magma"
+      prefix: "<gradient:#FF4E00:#EC9F05>Magma</gradient> &8| &f"
+      suffix: ""
+    mvpplus:
+      permission: "acore.tag.mvpplus"
+      prefix: "<gradient:#00C9FF:#92FE9D>MVP+</gradient> &8| &f"
+      suffix: ""
+    mvp:
+      permission: "acore.tag.mvp"
+      prefix: "<gradient:#2193B0:#6DD5ED>MVP</gradient> &8| &f"
+      suffix: ""
+    vipplus:
+      permission: "acore.tag.vipplus"
+      prefix: "<gradient:#F7971E:#FFD200>VIP+</gradient> &8| &f"
       suffix: ""
     vip:
-      permission: "acore.nametag.vip"
-      prefix: "<gradient:#F7971E:#FFD200>vip</gradient> &8| &f"
+      permission: "acore.tag.vip"
+      prefix: "<gradient:#56AB2F:#A8E063>VIP</gradient> &8| &f"
       suffix: ""
-    default:
+
+    # === Padrão ===
+    membro:
       permission: ""
-      prefix: "&7membro &8| &f"
+      prefix: "&7Membro &8| &f"
       suffix: ""
 
 auto-messages:
@@ -43,3 +90,65 @@ auto-messages:
     - "%prefix%<gradient:#00FF87:#60EFFF>Bem-vindo ao servidor!</gradient> &7Use /home e /warp para explorar."
     - "%prefix%<gradient:#F7971E:#FFD200>Dica:</gradient> &7Peça teleporte para amigos com /tpa <jogador>."
     - "%prefix%<gradient:#FF416C:#FF4B2B>Aviso:</gradient> &7Respeite as regras e divirta-se!"
+
+chat:
+  enabled: true
+  # Raio em blocos do chat local (0 = sem limite de distância)
+  local-radius: 100
+  warn-no-one-nearby: true
+  # Jogadores com acore.chat.color podem usar cores/degradês no chat
+  local-format: "&8[&eL&8] %tag%%player% &8» &f%message%"
+  global-format: "&8[&7G&8] %tag%%player% &8» &f%message%"
+
+welcome:
+  custom-join-quit: true
+  broadcast-join: true
+  broadcast-quit: true
+  title-enabled: true
+
+motd:
+  enabled: true
+  line-1: "<gradient:#00FF87:#60EFFF>Servidor aCore</gradient> &8| &7Paper 1.21"
+  line-2: "&7Venha jogar agora e divirta-se!"
+
+spawn-protection:
+  enabled: false
+  worlds:
+    - world
+  disable-pvp: true
+  disable-damage: true
+  disable-hunger: true
+  disable-weather: true
+
+# Formato dos itens: MATERIAL:QUANTIA ou MATERIAL:QUANTIA:ENCHANT:LVL
+kits:
+  inicial:
+    name: "<gradient:#00FF87:#60EFFF>Kit Inicial</gradient>"
+    icon: STONE_SWORD
+    permission: ""
+    cooldown-seconds: 3600
+    items:
+      - "STONE_SWORD:1"
+      - "STONE_PICKAXE:1"
+      - "COOKED_BEEF:16"
+  ferramentas:
+    name: "<gradient:#F7971E:#FFD200>Kit Ferramentas</gradient>"
+    icon: IRON_PICKAXE
+    permission: "acore.kit.ferramentas"
+    cooldown-seconds: 7200
+    items:
+      - "IRON_PICKAXE:1:EFFICIENCY:2"
+      - "IRON_AXE:1:EFFICIENCY:2"
+      - "IRON_SHOVEL:1:EFFICIENCY:2"
+  vip:
+    name: "<gradient:#8E54E9:#4776E6>Kit VIP</gradient>"
+    icon: DIAMOND_CHESTPLATE
+    permission: "acore.kit.vip"
+    cooldown-seconds: 86400
+    items:
+      - "DIAMOND_SWORD:1:SHARPNESS:2"
+      - "DIAMOND_HELMET:1:PROTECTION:2"
+      - "DIAMOND_CHESTPLATE:1:PROTECTION:2"
+      - "DIAMOND_LEGGINGS:1:PROTECTION:2"
+      - "DIAMOND_BOOTS:1:PROTECTION:2"
+      - "GOLDEN_APPLE:8"
