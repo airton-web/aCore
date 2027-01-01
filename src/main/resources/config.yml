@@ -15,70 +15,71 @@ nametags:
   enabled: true
   update-interval-ticks: 100
   # A ordem define a prioridade (chat, nametag e posição no Tablist: primeiro = mais alto).
-  # Suporta degradês MiniMessage (<gradient:#cor1:#cor2>texto</gradient>), hex (&#RRGGBB), & e PlaceholderAPI.
+  # Usa os glifos de imagem (\uE001-\uE00E) do Resource Pack aCore-Tags-Pack.zip.
+  # Mantenha &f antes do glifo para a imagem aparecer nas cores originais sem tingimento.
   groups:
     # === Administradores / Staff ===
     master:
       permission: "acore.tag.master"
-      prefix: "<gradient:#FF512F:#F09819>Master</gradient> &8| &f"
+      prefix: "&f\uE001 &f"
       suffix: ""
     gerente:
       permission: "acore.tag.gerente"
-      prefix: "<gradient:#FF416C:#FF4B2B>Gerente</gradient> &8| &f"
+      prefix: "&f\uE002 &f"
       suffix: ""
     administrador:
       permission: "acore.tag.administrador"
-      prefix: "<gradient:#CB2D3E:#EF473A>Administrador</gradient> &8| &f"
+      prefix: "&f\uE003 &f"
       suffix: ""
     moderador:
       permission: "acore.tag.moderador"
-      prefix: "<gradient:#00B09B:#96C93D>Moderador</gradient> &8| &f"
+      prefix: "&f\uE004 &f"
       suffix: ""
     suporte:
       permission: "acore.tag.suporte"
-      prefix: "<gradient:#38EF7D:#11998E>Suporte</gradient> &8| &f"
+      prefix: "&f\uE005 &f"
       suffix: ""
     aprendiz:
       permission: "acore.tag.aprendiz"
-      prefix: "<gradient:#56CCF2:#2F80ED>Aprendiz</gradient> &8| &f"
+      prefix: "&f\uE006 &f"
       suffix: ""
 
     # === Influencer ===
     influencer:
       permission: "acore.tag.influencer"
-      prefix: "<gradient:#FF0080:#FF8C00>Influencer</gradient> &8| &f"
+      prefix: "&f\uE007 &f"
       suffix: ""
 
     # === VIPs ===
     investidor:
       permission: "acore.tag.investidor"
-      prefix: "<gradient:#8E2DE2:#4A00E0>Investidor</gradient> &8| &f"
+      prefix: "&f\uE008 &f"
       suffix: ""
     magma:
       permission: "acore.tag.magma"
-      prefix: "<gradient:#FF4E00:#EC9F05>Magma</gradient> &8| &f"
+      prefix: "&f\uE009 &f"
       suffix: ""
     mvpplus:
       permission: "acore.tag.mvpplus"
-      prefix: "<gradient:#00C9FF:#92FE9D>MVP+</gradient> &8| &f"
+      prefix: "&f\uE00A &f"
       suffix: ""
     mvp:
       permission: "acore.tag.mvp"
-      prefix: "<gradient:#2193B0:#6DD5ED>MVP</gradient> &8| &f"
+      prefix: "&f\uE00B &f"
       suffix: ""
     vipplus:
       permission: "acore.tag.vipplus"
-      prefix: "<gradient:#F7971E:#FFD200>VIP+</gradient> &8| &f"
+      prefix: "&f\uE00C &f"
       suffix: ""
     vip:
       permission: "acore.tag.vip"
-      prefix: "<gradient:#56AB2F:#A8E063>VIP</gradient> &8| &f"
+      prefix: "&f\uE00D &f"
       suffix: ""
 
     # === Padrão ===
     membro:
       permission: ""
-      prefix: "&7Membro &8| &f"
+      prefix: "&f\uE00E &7"
       suffix: ""
 
 auto-messages:
