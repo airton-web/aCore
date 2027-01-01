@@ -3,12 +3,15 @@ package com.acore.listener;
 import com.acore.ACore;
 import com.acore.manager.ConfigManager;
 import net.kyori.adventure.title.Title;
+import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 
 import java.time.Duration;
 import java.util.UUID;
@@ -25,12 +28,19 @@ public class PlayerListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     @SuppressWarnings("deprecation")
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         ConfigManager cfg = plugin.getConfigManager();
+
+        if (plugin.getConfig().getBoolean("spawn.teleport-on-join", true)) {
+            Location spawn = cfg.getSpawnLocation();
+            if (spawn != null) {
+                player.teleport(spawn);
+            }
+        }
 
         plugin.getDatabaseManager().savePlayerAsync(uuid, player.getName());
         plugin.getHomeManager().loadPlayer(uuid);
@@ -68,6 +78,15 @@ public class PlayerListener implements Listener {
         }
 
         cfg.msg(player, "messages.join", "player", player.getName());
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onRespawn(PlayerRespawnEvent event) {
+        if (!plugin.getConfig().getBoolean("spawn.teleport-on-respawn", true)) return;
+        Location spawn = plugin.getConfigManager().getSpawnLocation();
+        if (spawn != null) {
+            event.setRespawnLocation(spawn);
+        }
     }
 
     @EventHandler

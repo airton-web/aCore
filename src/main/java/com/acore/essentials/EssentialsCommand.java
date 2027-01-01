@@ -147,7 +147,8 @@ public class EssentialsCommand {
 
         @Override
         protected boolean execute(Player player, String[] args) {
-            player.teleport(player.getWorld().getSpawnLocation());
+            Location spawn = cfg.getSpawnLocation();
+            player.teleport(spawn != null ? spawn : player.getWorld().getSpawnLocation());
             cfg.msg(player, "messages.spawn-teleported");
             return true;
         }
@@ -158,8 +159,7 @@ public class EssentialsCommand {
 
         @Override
         protected boolean execute(Player player, String[] args) {
-            Location loc = player.getLocation();
-            player.getWorld().setSpawnLocation(loc);
+            cfg.setSpawnLocation(player.getLocation());
             cfg.msg(player, "messages.spawn-set");
             return true;
         }

@@ -100,6 +100,10 @@ chat:
   local-format: "&8[&eL&8] %tag%%player% &8» &f%message%"
   global-format: "&8[&7G&8] %tag%%player% &8» &f%message%"
 
+spawn:
+  teleport-on-join: true
+  teleport-on-respawn: true
+
 welcome:
   custom-join-quit: true
   broadcast-join: true

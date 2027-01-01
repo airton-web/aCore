@@ -3,6 +3,9 @@ package com.acore.manager;
 import com.acore.ACore;
 import com.acore.utils.TextUtil;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -21,6 +24,8 @@ public class ConfigManager {
     private FileConfiguration config;
     private FileConfiguration messages;
     private File messagesFile;
+    private File spawnFile;
+    private FileConfiguration spawnConfig;
     private String rawPrefix;
     private String prefix;
     private boolean smallCaps;
@@ -29,12 +34,14 @@ public class ConfigManager {
         this.plugin = plugin;
         loadValues();
         loadMessages();
+        loadSpawn();
     }
 
     public void reload() {
         plugin.reloadConfig();
         loadValues();
         loadMessages();
+        loadSpawn();
     }
 
     private void loadValues() {
@@ -61,6 +68,42 @@ public class ConfigManager {
         } catch (IOException e) {
             plugin.getLogger().warning("Falha ao mesclar defaults de messages.yml: " + e.getMessage());
         }
+    }
+
+    private void loadSpawn() {
+        spawnFile = new File(plugin.getDataFolder(), "spawn.yml");
+        spawnConfig = spawnFile.exists()
+                ? YamlConfiguration.loadConfiguration(spawnFile)
+                : new YamlConfiguration();
+    }
+
+    public void setSpawnLocation(Location loc) {
+        if (loc == null || loc.getWorld() == null) return;
+        loc.getWorld().setSpawnLocation(loc);
+        spawnConfig.set("spawn.world", loc.getWorld().getName());
+        spawnConfig.set("spawn.x", loc.getX());
+        spawnConfig.set("spawn.y", loc.getY());
+        spawnConfig.set("spawn.z", loc.getZ());
+        spawnConfig.set("spawn.yaw", loc.getYaw());
+        spawnConfig.set("spawn.pitch", loc.getPitch());
+        try {
+            spawnConfig.save(spawnFile);
+        } catch (IOException e) {
+            plugin.getLogger().warning("Falha ao salvar spawn.yml: " + e.getMessage());
+        }
+    }
+
+    public Location getSpawnLocation() {
+        String worldName = spawnConfig.getString("spawn.world");
+        if (worldName == null || worldName.isEmpty()) return null;
+        World world = Bukkit.getWorld(worldName);
+        if (world == null) return null;
+        double x = spawnConfig.getDouble("spawn.x");
+        double y = spawnConfig.getDouble("spawn.y");
+        double z = spawnConfig.getDouble("spawn.z");
+        float yaw = (float) spawnConfig.getDouble("spawn.yaw");
+        float pitch = (float) spawnConfig.getDouble("spawn.pitch");
+        return new Location(world, x, y, z, yaw, pitch);
     }
 
     public boolean isSmallCaps() { return smallCaps; }
