@@ -98,8 +98,8 @@ chat:
   local-radius: 100
   warn-no-one-nearby: true
   # Jogadores com acore.chat.color podem usar cores/degradês no chat
-  local-format: "&8[&eL&8] %tag%%player% &8» &f%message%"
-  global-format: "&8[&7G&8] %tag%%player% &8» &f%message%"
+  local-format: "&8[&eL&8] %rank% %tag%%player% &8» &f%message%"
+  global-format: "&8[&7G&8] %rank% %tag%%player% &8» &f%message%"
 
 spawn:
   teleport-on-join: true

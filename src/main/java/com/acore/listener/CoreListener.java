@@ -77,15 +77,31 @@ public class CoreListener implements Listener {
     public static Component buildChatMessage(ACore plugin, Player player, String format, String plainMsg) {
         ConfigManager cfg = plugin.getConfigManager();
         String tag = plugin.getNametagManager().getRawPrefixFor(player);
+        String rankTag = resolveRankChatTag(player);
         boolean canColor = player.hasPermission("acore.chat.color");
 
         String prefixPart = format.split("%message%", 2)[0]
+                .replace("%rank%", rankTag)
                 .replace("%tag%", tag)
                 .replace("%player%", player.getDisplayName());
 
         Component prefixComp = cfg.toComponent(prefixPart);
         Component msgComp = canColor ? cfg.toComponent(plainMsg) : Component.text(plainMsg);
         return prefixComp.append(msgComp);
+    }
+
+    private static String resolveRankChatTag(Player player) {
+        org.bukkit.plugin.Plugin aRank = Bukkit.getPluginManager().getPlugin("aRank");
+        if (aRank == null || !aRank.isEnabled()) return "";
+        try {
+            Object mgr = aRank.getClass().getMethod("getRankManager").invoke(aRank);
+            if (mgr == null) return "";
+            int level = (int) mgr.getClass().getMethod("getLevel", java.util.UUID.class).invoke(mgr, player.getUniqueId());
+            int prestige = (int) mgr.getClass().getMethod("getPrestige", java.util.UUID.class).invoke(mgr, player.getUniqueId());
+            return "&8[&d✦" + prestige + " &e★" + level + "&8]";
+        } catch (ReflectiveOperationException ignored) {
+            return "";
+        }
     }
 
     private Component buildChatMessage(Player player, String format, String plainMsg) {
