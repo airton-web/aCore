@@ -26,6 +26,7 @@ public class ACore extends JavaPlugin {
     private VanishManager vanishManager;
     private KitManager kitManager;
     private KitMenu kitMenu;
+    private GlobalBoosterManager globalBoosterManager;
 
     @Override
     public void onLoad() {
@@ -55,11 +56,19 @@ public class ACore extends JavaPlugin {
         vanishManager = new VanishManager(this);
         kitManager = new KitManager(this, databaseManager);
         kitMenu = new KitMenu(this, kitManager);
+        globalBoosterManager = new GlobalBoosterManager(this);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(new CoreListener(this), this);
         getServer().getPluginManager().registerEvents(kitMenu, this);
+        getServer().getPluginManager().registerEvents(globalBoosterManager, this);
         new EssentialsCommand(this);
+
+        var boosterCmd = getCommand("booster");
+        if (boosterCmd != null) {
+            boosterCmd.setExecutor(globalBoosterManager);
+            boosterCmd.setTabCompleter(globalBoosterManager);
+        }
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new ACorePlaceholders(this).register();
@@ -73,6 +82,7 @@ public class ACore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (globalBoosterManager != null) globalBoosterManager.stop(false);
         if (autoMessageManager != null) autoMessageManager.stop();
         if (nametagManager != null) nametagManager.clear();
         if (homeManager != null) homeManager.saveAll();
@@ -93,4 +103,5 @@ public class ACore extends JavaPlugin {
     public VanishManager getVanishManager() { return vanishManager; }
     public KitManager getKitManager() { return kitManager; }
     public KitMenu getKitMenu() { return kitMenu; }
+    public GlobalBoosterManager getGlobalBoosterManager() { return globalBoosterManager; }
 }

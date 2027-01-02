@@ -13,6 +13,10 @@ commands:
     description: Comando principal do aCore
     usage: /<command> reload
     permission: acore.admin
+  booster:
+    description: Gerencia o Booster Global do servidor
+    aliases: [gbooster, boosterglobal]
+    usage: /<command> <mult> <min> | stop | status | item <jogador> <mult> <min> [qtd]
   spawn:
     description: Teleporta para o spawn
     usage: /<command>
