@@ -17,6 +17,7 @@ import org.bukkit.event.server.ServerListPingEvent;
 import org.bukkit.event.weather.WeatherChangeEvent;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class CoreListener implements Listener {
 
@@ -91,13 +92,64 @@ public class CoreListener implements Listener {
         return buildChatMessage(plugin, player, format, plainMsg);
     }
 
-    // MOTD na lista de servidores
+    // MOTD na lista de servidores (centralizado, rotativo e com suporte a Booster Global)
     @EventHandler
     public void onPing(ServerListPingEvent event) {
         if (!plugin.getConfig().getBoolean("motd.enabled", true)) return;
-        String line1 = plugin.getConfig().getString("motd.line-1", "<gradient:#00FF87:#60EFFF>Servidor aCore</gradient>");
-        String line2 = plugin.getConfig().getString("motd.line-2", "&7Venha jogar agora!");
+        boolean center = plugin.getConfig().getBoolean("motd.center", true);
+
+        String line1;
+        String line2;
+        if (plugin.getConfig().getBoolean("motd.maintenance.enabled", false)) {
+            line1 = plugin.getConfig().getString("motd.maintenance.line-1",
+                    "<gradient:#FF416C:#FF4B2B><bold>MAGMAMC</bold></gradient> &8• &cManutenção");
+            line2 = plugin.getConfig().getString("motd.maintenance.line-2",
+                    "&7Voltamos em breve com novidades!");
+        } else {
+            line1 = plugin.getConfig().getString("motd.line-1",
+                    "<gradient:#FF4E00:#FFD700><bold>MAGMAMC</bold></gradient> &8• <gradient:#F7971E:#FFD200>RankUP</gradient> &8[&f1.21&8]");
+            if (plugin.getGlobalBoosterManager() != null && plugin.getGlobalBoosterManager().isActive()) {
+                double mult = plugin.getGlobalBoosterManager().getMultiplier();
+                line2 = "<gradient:#B24592:#F15F79><bold>⚡ BOOSTER GLOBAL " + String.format("%.1fx", mult)
+                        + " ATIVO!</bold></gradient> &8• &aEntre agora!";
+            } else {
+                List<String> lines2 = plugin.getConfig().getStringList("motd.lines-2");
+                if (!lines2.isEmpty()) {
+                    line2 = lines2.get(ThreadLocalRandom.current().nextInt(lines2.size()));
+                } else {
+                    line2 = plugin.getConfig().getString("motd.line-2",
+                            "&7Floresta, Farm, Caixas e Terrenos &8• &aEntre agora!");
+                }
+            }
+        }
+
+        if (center) {
+            line1 = centerMotdLine(line1);
+            line2 = centerMotdLine(line2);
+        }
+
         event.motd(plugin.getConfigManager().toComponent(line1 + "\n" + line2));
+    }
+
+    private String centerMotdLine(String raw) {
+        String plain = raw.replaceAll("<[^>]+>", "").replaceAll("[&§][0-9a-fA-Fk-oK-OrR]", "");
+        int px = 0;
+        boolean bold = raw.contains("<bold>") || raw.contains("&l");
+        for (int i = 0; i < plain.length(); i++) {
+            char c = plain.charAt(i);
+            int w = switch (c) {
+                case 'i', '!', '.', ',', ':', ';', '|', '\'' -> 2;
+                case 'l', '`' -> 3;
+                case 't', 'I', '[', ']', ' ', '•' -> 4;
+                case 'f', 'k', '<', '>', '(', ')', '{', '}' -> 5;
+                default -> 6;
+            };
+            px += bold ? w + 1 : w;
+        }
+        int motdWidth = 270;
+        int padPx = Math.max(0, (motdWidth - px) / 2);
+        int spaces = padPx / 4;
+        return " ".repeat(Math.min(spaces, 24)) + raw;
     }
 
     // Proteções de Spawn (PvP, dano, fome, clima)
